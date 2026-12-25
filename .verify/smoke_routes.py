@@ -318,8 +318,11 @@ with sync_playwright() as p:
     log("B1 debut END reached (final rank <= 11)",
         bool(fin and fin["ending"] == "debut" and fin["rf"] is not None and fin["rf"] <= 11),
         f"ending={fin and fin['ending']} rf={fin and fin['rf']} r3={fin and fin['r3']}")
+    # v8.114: expected text aligned to the v8.79 SVG-icon replacement
+    # (the ballot-box emoji in the button became an inline SVG, so
+    # textContent no longer carries it). Product behavior is unchanged.
     log("B2 GYAO finale vote button at beat18/19 (formal name)",
-        gyrf.get("btn") == "🗳 最終投票（第4回国民投票） 受付中 ― 投票する", gyrf.get("btn") or "none")
+        gyrf.get("btn") == "最終投票（第4回国民投票） 受付中 ― 投票する", gyrf.get("btn") or "none")
     epi = drive(page, "first", {}, stop=lambda st: bool(st["epiDone"]), max_it=1500)
     log("B3 epilogue read to epiDone (debut route)", bool(epi and epi["epiDone"]))
     page.evaluate("() => { renderLock(); show('v-lock'); }"); page.wait_for_timeout(300)
