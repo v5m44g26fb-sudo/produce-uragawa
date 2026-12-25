@@ -10,7 +10,8 @@
 #     itself, so this section needs no edit per version; it asserts the
 #     settings footer and the About modal agree with the source.
 #  B: DEBUT route — strong allocation play reaches the debut END
-#     (rf<=11); GYAO finale vote button at beat18/19 (formal name);
+#     (rf<=11); GYAO vote schedule at beat18/19 (display-only since
+#     v8.116: no vote button, final-round chip reads 受付中);
 #     after the epilogue the lock screen shows the debut closing
 #     notification (2020-03-04 Wed 21:42) and its gallery round-trip;
 #     ep12 sheet opens, no vote button remains; roster filters match
@@ -130,7 +131,10 @@ ALLOC_FILL_OTHERS = """() => {
 }"""
 GYAO = """() => { renderGyao(); show('v-gyao');
   const b=document.querySelector('#gy-vote');
-  return { btn: b? b.textContent.trim(): null }; }"""
+  const rows=[...document.querySelectorAll('#gyao-body .vt-srow')];
+  const rf=rows.find(e=>{ const n=e.querySelector('.sn'); return n && n.textContent.includes('最終投票'); });
+  return { btn: b? b.textContent.trim(): null, sched: rows.length,
+    rfChip: rf? rf.querySelector('.vt-st').textContent: null }; }"""
 SNAP = """() => {
   const els=[...document.querySelectorAll('#members-body .mcard, #members-body .mrow')];
   const vis=els.filter(e=>e.style.display!=='none');
@@ -307,7 +311,7 @@ with sync_playwright() as p:
         if "done" not in gyrf and st["rk3"] and st["beat"] in (18, 19) and not st["rkF"]:
             gyrf["done"] = True
             g = page_.evaluate(GYAO); page_.wait_for_timeout(150)
-            gyrf["btn"] = g["btn"]
+            gyrf["btn"] = g["btn"]; gyrf["sched"] = g["sched"]; gyrf["rfChip"] = g["rfChip"]
             back_home(page_)
     fin = drive(page, "first",
                 {1: {"hiroto": 6}, 2: {"hiroto": 6},
@@ -318,11 +322,13 @@ with sync_playwright() as p:
     log("B1 debut END reached (final rank <= 11)",
         bool(fin and fin["ending"] == "debut" and fin["rf"] is not None and fin["rf"] <= 11),
         f"ending={fin and fin['ending']} rf={fin and fin['rf']} r3={fin and fin['r3']}")
-    # v8.114: expected text aligned to the v8.79 SVG-icon replacement
-    # (the ballot-box emoji in the button became an inline SVG, so
-    # textContent no longer carries it). Product behavior is unchanged.
-    log("B2 GYAO finale vote button at beat18/19 (formal name)",
-        gyrf.get("btn") == "最終投票（第4回国民投票） 受付中 ― 投票する", gyrf.get("btn") or "none")
+    # v8.116: 投票アプリの撤去（本人の承認済みの仕様変更）に合わせて期待値を是正。
+    # GYAOの投票ボタンは廃止され、投票の日程は表示専用スケジュール（4回分）として
+    # 残る。最終投票のチップは受付中ラウンドで「受付中」になるのが新しい正。
+    # （旧B2は投票ボタンの文面そのものを期待していた）
+    log("B2 GYAO schedule at beat18/19 (no vote button; final round chip 受付中)",
+        gyrf.get("btn") is None and gyrf.get("sched") == 4 and gyrf.get("rfChip") == "受付中",
+        f"btn={gyrf.get('btn')} sched={gyrf.get('sched')} rfChip={gyrf.get('rfChip')}")
     epi = drive(page, "first", {}, stop=lambda st: bool(st["epiDone"]), max_it=1500)
     log("B3 epilogue read to epiDone (debut route)", bool(epi and epi["epiDone"]))
     page.evaluate("() => { renderLock(); show('v-lock'); }"); page.wait_for_timeout(300)
@@ -525,8 +531,9 @@ with sync_playwright() as p:
       .map(e=>e.textContent.replace(/\\s+/g,' ').trim())""")
     log("E8 lock result notification shows 3rd announcement 21st place on elim3",
         any("21位" in t for t in lk), " / ".join(lk)[:120])
-    vchip = page.evaluate("""() => { renderVote();
-      const rows=[...document.querySelectorAll('#vote-body .vt-srow')];
+    # v8.116: 投票画面の廃止に伴い、スケジュールの読み先をGYAOページへ是正
+    vchip = page.evaluate("""() => { renderGyao(); show('v-gyao');
+      const rows=[...document.querySelectorAll('#gyao-body .vt-srow')];
       const rf=rows.find(e=>{ const n=e.querySelector('.sn'); return n && n.textContent.includes('最終投票'); });
       return rf? rf.querySelector('.vt-st').textContent: null; }""")
     log("E8b elim3 vote schedule: final-round chip stays 受付前 (no end-state leak, v8.53)",
