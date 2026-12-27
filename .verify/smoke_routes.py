@@ -6,9 +6,12 @@
 # for whatever the current version changed.
 #
 # Sections:
-#  A: version strings — the expected version is read from index.html
-#     itself, so this section needs no edit per version; it asserts the
-#     settings footer and the About modal agree with the source.
+#  A: version marker / settings removal — the expected version is read
+#     from index.html itself (the HTML-comment marker near <title> since
+#     v8.118, when the settings app and its footer/About version displays
+#     were removed by the author's decision). Asserts the settings app is
+#     gone (no #v-settings view, no APPS entry, 9 home tiles) and the
+#     title screen still offers はじめから / つづきから.
 #  B: DEBUT route — strong allocation play reaches the debut END
 #     (rf<=11); GYAO vote schedule at beat18/19 (display-only since
 #     v8.116: no vote button, final-round chip reads 受付中);
@@ -285,20 +288,19 @@ with sync_playwright() as p:
         pg.goto(URL); pg.wait_for_timeout(900)
         return ctx, pg, errs
 
-    # ================= A: version strings =================
+    # ================= A: version marker / settings removal =================
     ctx, page, errs = new_page()
     page.evaluate(CLICK, "#btn-start"); page.wait_for_timeout(300)
-    page.evaluate("() => { show('v-settings'); }"); page.wait_for_timeout(250)
-    foot = page.evaluate("() => document.querySelector('#v-settings .abody').innerText")
-    log(f"A1 settings footer {VER} + note, {VER_PREV} history kept",
-        (f"担当をデビューさせる件 {VER}" in foot) and (f"※{VER}：" in foot) and (f"※{VER_PREV}：" in foot))
-    page.evaluate(CLICK, "#set-about"); page.wait_for_timeout(300)
-    about = page.evaluate("""() => ({t: document.querySelector('#about-modal .am-t').textContent,
-      body: document.querySelector('#about-modal .am-body').innerText})""")
-    log(f"A2 about title/body {VER}, {VER_PREV} kept",
-        about["t"].endswith(VER) and (f"{VER}では、" in about["body"]) and (f"{VER_PREV}では、" in about["body"]),
-        about["t"])
-    page.evaluate(CLICK, "#about-close"); page.wait_for_timeout(150)
+    gone = page.evaluate("""() => ({view: !!document.querySelector('#v-settings'),
+      app: (typeof APPS !== 'undefined') && APPS.some(a => a.id === 'settings'),
+      tiles: document.querySelectorAll('#apps .app').length})""")
+    log(f"A1 settings app removed in {VER} (no view / no APPS entry / home tiles 9)",
+        (not gone["view"]) and (not gone["app"]) and gone["tiles"] == 9, str(gone))
+    page.evaluate("() => { renderTitle(); }"); page.wait_for_timeout(200)
+    tb = page.evaluate("""() => ({start: !!document.querySelector('#btn-start'),
+      cont: document.querySelector('#btn-cont').style.display})""")
+    log("A2 title keeps hajimekara/tsuzukikara (start present, continue shown with save)",
+        tb["start"] and tb["cont"] == "block", str(tb))
     back_home(page)
     log("A errors: no pageerror", not errs, "; ".join(errs[:3]))
     ctx.close()
