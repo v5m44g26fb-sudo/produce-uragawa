@@ -4,7 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>担当をデビューさせる件｜PRODUCE 101 JAPAN Season1 IF・インターンなおの裏側SNS</title>
-<!-- 担当をデビューさせる件 v8.118 （設定アプリ撤去後の版数マーカー。旧・設定フッター／Aboutモーダルの版数表示は v8.118 で撤去） -->
+<meta name="description" content="『PRODUCE 101 JAPAN』Season1（2019・日プ無印）を題材にしたスマホ風SNSゲーム。高校3年生の制作インターン・なおが、担当練習生・井汲大翔の史実（第2回発表36位・あと1枠差の脱落）を覆し、デビュー圏11位へ押し上げるスタッフ視点のIF物語。">
+<meta property="og:title" content="担当をデビューさせる件｜PRODUCE 101 JAPAN Season1 IF・インターンなおの裏側SNS">
+<meta property="og:description" content="高校3年生の制作インターン・なおが、担当練習生・井汲大翔の史実を覆しデビュー圏へ押し上げる、スマホ風SNSゲーム（ファンメイドIF作品）。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://v5m44g26fb-sudo.github.io/produce-uragawa/">
+<meta property="og:image" content="https://v5m44g26fb-sudo.github.io/produce-uragawa/assets/title-kv2.webp">
+<link rel="icon" type="image/webp" href="assets/title-kv2.webp">
+<!-- 担当をデビューさせる件 v8.119 （版数マーカー。旧・設定フッター／Aboutモーダルの版数表示は v8.118 で撤去） -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
@@ -15,9 +22,14 @@ html,body{height:100%}
 body{
 font-family:-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
 background:radial-gradient(1200px 700px at 20% 0%,#332b45 0%,#17141d 55%,#0b0a10 100%);
-color:#fff; display:flex; flex-direction:column; align-items:center; min-height:100dvh;
+color:#fff; display:flex; flex-direction:column; align-items:center; min-height:100dvh; height:100dvh;
 }
-.page-head{padding:18px 16px 10px;text-align:center;max-width:560px}
+/* v8.119: ページ全体を 100dvh に固定し、.phone を flex で縮められるようにした。
+   従来は .page-head（実測約125px）＋ .phone の calc(100dvh - 108px) ＋ margin 14px で
+   合計が 100dvh を約17px超え、390×844 の初回表示でスマホ枠の下端とタイトル画面の
+   注記（.tk2-fic）が切れていた。見た目・寸法の希望値は従来どおりで、余らない時は
+   従来と同寸、足りない時だけ枠が縮む */
+.page-head{padding:18px 16px 10px;text-align:center;max-width:560px;flex:none}
 .page-head h1{font-size:20px;letter-spacing:.04em}
 .page-head p{font-size:12px;color:#c6bcd8;margin-top:5px;line-height:1.6}
 .page-head .src{font-size:10.5px;color:#877d9e;margin-top:6px;line-height:1.6}
@@ -25,7 +37,7 @@ color:#fff; display:flex; flex-direction:column; align-items:center; min-height:
 position:relative; width:min(400px,100vw); height:min(844px,calc(100dvh - 130px));
 background:#000; border-radius:54px; padding:11px;
 box-shadow:0 0 0 2px #3a3d42,0 0 0 5px #17181c,0 30px 70px rgba(0,0,0,.65), inset 0 0 4px #555;
-margin-bottom:14px; flex:none;
+margin-bottom:14px; flex:0 1 auto; min-height:0;
 }
 @media (max-width:430px){.phone{border-radius:0;padding:0;height:calc(100dvh - 108px);box-shadow:none}.page-head{padding:10px 12px 6px}.page-head .src{display:none}}
 .screen{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#000}
@@ -726,7 +738,9 @@ button:active{transform:scale(.965)}
 .full-badge{font-size:9px;font-weight:800;background:#fa2d48;color:#fff;border-radius:4px;padding:1.5px 5px;margin-left:6px;vertical-align:2px}
 
 /* ===== v8 realism: 通知バナー/入力中/段階表示/着信パルス/スクロール ===== */
-.notif-banner{position:absolute;top:12px;left:10px;right:10px;z-index:400;background:rgba(250,250,252,.94);backdrop-filter:blur(16px);border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.35);display:flex;gap:10px;padding:11px 13px;color:#111;transform:translateY(-140%);transition:transform .45s cubic-bezier(.2,.9,.25,1);cursor:pointer}
+/* v8.119: バナーはステータスバー（52px）の下から出す。従来 top:12px では時計・
+   アイコン列と物語先頭に被っていた。隠し位置も top の変更に合わせて引き上げた */
+.notif-banner{position:absolute;top:58px;left:10px;right:10px;z-index:400;background:rgba(250,250,252,.94);backdrop-filter:blur(16px);border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.35);display:flex;gap:10px;padding:11px 13px;color:#111;transform:translateY(calc(-100% - 62px));transition:transform .45s cubic-bezier(.2,.9,.25,1);cursor:pointer}
 .notif-banner.on{transform:translateY(0)}
 .notif-banner img{width:38px;height:38px;border-radius:9px;object-fit:cover;flex:none}
 .notif-banner .nb-appic{width:38px;height:38px;border-radius:9px;background:#00B900;color:#fff;font-weight:900;font-size:10px;display:flex;align-items:center;justify-content:center;flex:none;font-family:Arial,sans-serif}
@@ -3214,12 +3228,15 @@ openApp(a);
 wrap.appendChild(d);
 });
 const dock=$("#dock"); dock.innerHTML="";
+/* v8.119: ドック側のアイコンは SVG 内の id に接尾辞を付け、グリッド側と実DOMで
+   重複しないようにする（順位表の linearGradient #rkg98 が2件になっていた） */
+const icDock=ic=>ic.replace(/id="([^"]+)"/g,'id="$1-dk"').replace(/url\(#([^)]+)\)/g,'url(#$1-dk)');
 ["talk","rank","edit","members"].forEach(id=>{
 const a=APPS.find(x=>x.id===id);
 const d=document.createElement("div");
 d.className="app"+(a.lock&&a.lock()?" lock":"");
 const b=a.badge?a.badge():0;
-d.innerHTML=`<div class="ic" style="background:${a.bg};color:#fff">${a.ic}</div>`+(a.lock&&a.lock()?`<div class="lk">${LOCK_IC}</div>`:"")+(b?`<div class="bdg">${bdgFmt(b)}</div>`:"");
+d.innerHTML=`<div class="ic" style="background:${a.bg};color:#fff">${icDock(a.ic)}</div>`+(a.lock&&a.lock()?`<div class="lk">${LOCK_IC}</div>`:"")+(b?`<div class="bdg">${bdgFmt(b)}</div>`:"");
 d.onclick=()=>{ if(a.lock&&a.lock()){ toast("まだ解放されていません"); return;} openApp(a);};
 dock.appendChild(d);
 });
