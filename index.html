@@ -11,7 +11,25 @@
 <meta property="og:url" content="https://v5m44g26fb-sudo.github.io/produce-uragawa/">
 <meta property="og:image" content="https://v5m44g26fb-sudo.github.io/produce-uragawa/assets/title-kv2.webp">
 <link rel="icon" type="image/webp" href="assets/title-kv2.webp">
-<!-- 担当をデビューさせる件 v8.137 （版数マーカー。旧・設定フッター／Aboutモーダルの版数表示は v8.118 で撤去） -->
+<!-- 担当をデビューさせる件 v8.138 （版数マーカー。旧・設定フッター／Aboutモーダルの版数表示は v8.118 で撤去） -->
+<!-- v8.138: 起動体験と細部の第3ラウンド（表示層のみ。構成／機能／計算式／史実データ／セーブ形式／分岐条件／台詞本文は無変更）。
+     Playwright実画面（390×844）でタイトル→ロック→ホーム＋各アプリを実測し、甘い箇所だけを是正：
+     ① タイトル下部の登場スタッガーが 120〜140ms のばらつきだったのを 100ms 刻み（.30〜.80s）に統一。
+     ② 押下フィードバックの遷移を scale 0.96／150ms に統一（汎用ボタン .08s→.15s、アプリアイコン .10s→.15s、
+     タイトルCTA .13s→.15s。scale 値 0.96 は v8.129 系の既存指定を維持）。
+     ③ ロック通知の登場ずらしを 80ms 刻みから 100ms 刻み（.10〜.40s）に統一。
+     ④ 場面写真 .scene-photo とギャラリー詳細 hero .gd-hero に 1px inset outline を追加
+     （v8.129 でアバター／カード画像に入れたのと同じ oklch 10% の輪郭。tw-img は既存の 1px border で代替済み）。
+     ⑤ タイトル帯 .tk2-band が 390px 幅で文節の途中で折り返していたのを、10.5px／字間 .05em／nowrap で1行化。
+     ⑥ ロック画面のフラッシュライトアイコン（lk-torch）のパスが崩れて別物に見えていたのを、
+     コントロールセンターの cc-flash と同じ正規の懐中電灯パスへ差し替え。
+     詳細は </style> 直前の v8.138 CSSブロック参照。
+     あわせて音声⇔字幕の B 分類12件（vc-china／vc-final／vc-finalgo／vc-fukuzatsu／vc-intro／vc-level／
+     vc-mamade／vc-okage／vc-pos36／vc-speech／vc-survive2／vc-tsukame）を、av==14.2.0 固定の一時 venv の
+     faster-whisper（small／ja／beam5）で再転写して確定：全件 whisper 側の表記ゆれ・同音異字で表示字幕が
+     正しく、字幕の変更は0件（vc-level は「A-NON先生に『可愛いにしか目がいかなくて』」と表示どおり、
+     vc-pos36 は「36票」と確定。vc-okage は 2.3s の短尺で whisper が「お母さん／おまわさん」と揺れるが、
+     呼びかけ先は文脈上 なおさん で、実質的な不一致を示す証拠はないため表示を維持）。音声ファイル自体は無変更 -->
 <!-- v8.137: 作り直し級UIリビルド（表示層のみ。構成／機能／計算式／史実データ／セーブ形式／分岐条件／台詞本文は無変更）。
      Playwright実画面（ロック／ホーム／名簿／順位表／トーク）を実物 iOS・LINE の寸法と並べて是正：
      ① 順位表は濃紺ヘッダーの上にステータスバーが乗るのに SB_DARK 未登録で、difference 混色の時刻が
@@ -2166,6 +2184,28 @@ button:active{transform:scale(.96)}
 .line-tabs{padding-bottom:max(18px,env(safe-area-inset-bottom))}
 /* トーク行：上下を少し締める */
 .troom{padding:11px 14px}
+/* ===== v8.138: 起動体験と細部の第3ラウンド（表示層のみ。詳細は冒頭の v8.138 コメント参照） ===== */
+/* ① タイトル下部の登場スタッガーを 100ms 刻みに統一（従来 .35/.47/.60/.74/.84/.96 とばらつき） */
+#v-title.on .tk2-bottom>*:nth-child(1){animation-delay:.30s}
+#v-title.on .tk2-bottom>*:nth-child(2){animation-delay:.40s}
+#v-title.on .tk2-bottom>*:nth-child(3){animation-delay:.50s}
+#v-title.on .tk2-bottom>*:nth-child(4){animation-delay:.60s}
+#v-title.on .tk2-bottom>*:nth-child(5){animation-delay:.70s}
+#v-title.on .tk2-bottom>*:nth-child(6){animation-delay:.80s}
+/* ② 押下フィードバックを scale 0.96／150ms に統一（scale 値は既存の :active 指定を維持し、遷移時間だけを揃える） */
+button{transition:transform .15s ease,filter .15s ease}
+.app{transition:transform .15s ease}
+#v-title .b-start,#v-title .b-cont{transition:transform .15s ease}
+/* ③ ロック通知の登場ずらしを 100ms 刻みに統一（従来は 80ms 刻み） */
+.lk-ntf:nth-child(2){animation-delay:.10s}
+.lk-ntf:nth-child(3){animation-delay:.20s}
+.lk-ntf:nth-child(4){animation-delay:.30s}
+.lk-ntf:nth-child(5){animation-delay:.40s}
+/* ④ 場面写真とギャラリー hero に 1px inset outline（カード画像と同ルール） */
+.scene-photo,.gal-detail img.gd-hero{outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px}
+.screen.dk .scene-photo,.screen.dk .gal-detail img.gd-hero{outline-color:oklch(1 0 0 / .1)}
+/* ⑤ タイトル帯を 390px 幅で1行に収める（文節途中の折り返し解消） */
+@media (max-width:400px){.tk2-band{white-space:nowrap;font-size:10.5px;letter-spacing:.05em;padding:6px 10px}}
 </style>
 </head>
 <body>
@@ -2240,7 +2280,7 @@ button:active{transform:scale(.96)}
 <div class="lk-notifs" id="lk-notifs"></div>
 </div>
 <div class="lk-hint">タップ／上にスワイプで開く</div>
-<div class="lk-bottom"><div class="lk-qbtn" id="lk-torch"><svg width="21" height="21" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9 2h6v3H9zM10 5h4l-.6 4.2A3.5 3.5 0 1 1 10.6 9z"/></svg></div><div class="lk-qbtn" id="lk-cam"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M4 7h3l2-2.5h6L17 7h3a1.5 1.5 0 0 1 1.5 1.5V18A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V8.5A1.5 1.5 0 0 1 4 7zm8 3.2A3.6 3.6 0 1 0 12 17.4a3.6 3.6 0 0 0 0-7.2z"/></svg></div></div>
+<div class="lk-bottom"><div class="lk-qbtn" id="lk-torch"><svg width="21" height="21" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9.5 2h5a1 1 0 0 1 1 1v2.2l1.2 2.3a2 2 0 0 1 .3 1v12A1.5 1.5 0 0 1 15.5 22h-7A1.5 1.5 0 0 1 7 20.5v-12a2 2 0 0 1 .3-1L8.5 5.2V3a1 1 0 0 1 1-1zM10 17h4v3h-4v-3z"/></svg></div><div class="lk-qbtn" id="lk-cam"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M4 7h3l2-2.5h6L17 7h3a1.5 1.5 0 0 1 1.5 1.5V18A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V8.5A1.5 1.5 0 0 1 4 7zm8 3.2A3.6 3.6 0 1 0 12 17.4a3.6 3.6 0 0 0 0-7.2z"/></svg></div></div>
 <div class="lk-bar"></div>
 <div class="lk-camview" id="lk-camview" style="display:none">
 <div class="lk-cam-bg" id="lk-cam-bg"></div>
