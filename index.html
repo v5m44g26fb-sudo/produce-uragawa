@@ -11,7 +11,15 @@
 <meta property="og:url" content="https://v5m44g26fb-sudo.github.io/produce-uragawa/">
 <meta property="og:image" content="https://v5m44g26fb-sudo.github.io/produce-uragawa/assets/title-kv2.webp">
 <link rel="icon" type="image/webp" href="assets/title-kv2.webp">
-<!-- 担当をデビューさせる件 v8.128 （版数マーカー。旧・設定フッター／Aboutモーダルの版数表示は v8.118 で撤去） -->
+<!-- 担当をデビューさせる件 v8.129 （版数マーカー。旧・設定フッター／Aboutモーダルの版数表示は v8.118 で撤去） -->
+<!-- v8.129: UI底上げラウンド（表示層のみ）。better-ui の数値ルールを </style> 直前の新CSSブロックに適用：
+     押下 scale 0.96／150ms への統一、hover は hover 可能ポインタのみ、スクロール面の overscroll-behavior: contain、
+     内容画像の 1px インセットアウトライン、入れ子角丸の是正（ウィジェット内ボタン 24−14＝10px）、
+     影の2層化（接地＋浮き）、ホームのアプリアイコンとロック画面通知への 100ms ずらし入場、
+     ロック画面の時計への文字影。あわせて人物画像2枚を作り直し（ph-debut-announce／ph-debut-young-end：
+     元の参照写真 assets/s1/hiroto.jpg を基準に顔を寄せ、寸法・ファイル名・組み込み先は不変。
+     原画は hidden_files/face-backup-v129/ に退避）。構成・機能・導線・計算式・史実データ・セーブ形式・
+     分岐条件・台詞本文は無変更 -->
 <!-- v8.128: 史実データ監査（FACT／ALL101／TRAINEES／CONCEPT）の適用。白岩瑠姫の第1回票数を 680,592→680,952 に是正
      （FACT1／ALL101／TRAINEES base／土台データ data-src の4か所）。TRAINEES の base 6名（林龍太629,359／
      イ・ミンヒョク525,979／佐々木真生222,871／北岡謙人238,778／中林登生190,407／中谷日向173,896）を FACT1 の
@@ -1948,6 +1956,62 @@ button,.app,.call-tap,.lk-qbtn{transition-duration:.01s}
 .eq i{height:14px;transform-origin:50% 100%}
 @keyframes eqb{0%,100%{transform:scaleY(.36)}50%{transform:scaleY(1)}}
 /* ===== v8.113: モーション品質ラウンド（ui-animation / GSAP の型。表示層のみ）: シート／モーダル入場のオーバーシュート抑制、退場の加速曲線化、トーストの非対称化、順位行イージングの統一 ===== */
+/* ===== v8.129: UI底上げラウンド（better-ui の数値ルールを適用。表示層のみ・構成／機能／導線／計算式／セーブ形式は無変更）
+   ・押下フィードバックを scale 0.96／150ms に統一（従来は .92〜.99 と .08〜.13s にばらついていた）
+   ・ホバー表現は hover 可能なポインタでのみ有効化（タッチでの張り付き防止）
+   ・スクロール面に overscroll-behavior: contain を付け、背面スクロールの連鎖を止める
+   ・内容画像に 1px のインセットアウトライン（oklch 黒／白 10%）を付け、写真の輪郭を締める
+   ・入れ子角丸: ウィジェット内ボタンの角丸を 外側24px − 余白14px ＝ 10px に是正
+   ・影は立体感のみ: 単層の重い影を「接地の薄い影＋浮きの柔らかい影」の2層へ
+   ・登場の段階表示: ホームのアプリアイコンとロック画面の通知に 100ms ずらしの入場を追加
+     （順位行は v8.113 で統一済みの段階表示を維持） ===== */
+button{transition:transform .15s cubic-bezier(.22,1,.36,1),filter .15s ease,background-color .15s ease}
+button:active{transform:scale(.96)}
+.app{transition:transform .15s cubic-bezier(.22,1,.36,1)}
+.app:active{transform:scale(.96)}
+.call-grid div{transition:transform .15s cubic-bezier(.22,1,.36,1)}
+.call-grid div:active{transform:scale(.96)}
+.stepper button:active{transform:scale(.96)}
+.call-end:active,.lk-qbtn:active{transform:scale(.96)}
+.gy-sheet .gy-bigplay:active{transform:scale(.96)}
+#v-title .b-start:active,#v-title .b-cont:active{transform:scale(.96)}
+.ed-foot button:active{transform:scale(.96)}
+.widget button:active{transform:scale(.96)}
+.call-tap:active{transform:scale(.96)}
+@media (hover:hover){
+.troom:hover{background:#fafafc}
+.rk-row:hover{background:#fafafc}
+.nitem:hover,.xpost:hover{background:#fafafc}
+.pl-row:hover{background:#fafafc}
+.rk-row.me:hover{background:linear-gradient(90deg,#fff7d6,#ffedb0)}
+.screen.dk .troom:hover,.screen.dk .nitem:hover,.screen.dk .xpost:hover,.screen.dk .pl-row:hover,.screen.dk .rk-row:hover{background:#2c2c2e}
+.app:hover .ic{filter:brightness(1.07)}
+}
+.home-inner,.abody,.chat-body,.scene-body,.ga-body,.lk-notifs,.am-card,#gy-sh-body,#cc-panel,.tk2-in,.call-sub,.call-choices{overscroll-behavior:contain}
+.mcard img,.gal-card img,.troom img,.rk-row img,.lk-ntf img{outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px}
+.screen.dk .mcard img,.screen.dk .gal-card img,.screen.dk .troom img,.screen.dk .rk-row img{outline-color:oklch(1 0 0 / .1)}
+.widget button{border-radius:10px}
+.app .ic{box-shadow:0 1px 2px rgba(0,0,0,.18),0 8px 20px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.25)}
+.widget{box-shadow:0 1px 2px rgba(0,0,0,.25),0 16px 40px rgba(0,0,0,.35)}
+.lk-ntf{box-shadow:0 1px 2px rgba(0,0,0,.18),0 10px 28px rgba(0,0,0,.28)}
+.lk-ntf.go{box-shadow:0 0 0 1.5px rgba(255,214,10,.65),0 1px 2px rgba(0,0,0,.18),0 10px 28px rgba(0,0,0,.28)}
+.mcard{box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.07)}
+.lk-time,.lk-date{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+@keyframes appIn129{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.home-inner .app{animation:appIn129 .45s cubic-bezier(.22,1,.36,1) backwards}
+.home-inner .app:nth-child(2){animation-delay:.1s}
+.home-inner .app:nth-child(3){animation-delay:.2s}
+.home-inner .app:nth-child(4){animation-delay:.3s}
+.home-inner .app:nth-child(5){animation-delay:.4s}
+.home-inner .app:nth-child(n+6){animation-delay:.5s}
+@keyframes ntfIn129{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.lk-ntf{animation:ntfIn129 .5s cubic-bezier(.22,1,.36,1) backwards}
+.lk-ntf:nth-child(2){animation-delay:.1s}
+.lk-ntf:nth-child(3){animation-delay:.2s}
+.lk-ntf:nth-child(n+4){animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){
+.home-inner .app,.lk-ntf{animation:none}
+}
 </style>
 </head>
 <body>
