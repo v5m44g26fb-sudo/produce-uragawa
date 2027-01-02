@@ -11,7 +11,22 @@
 <meta property="og:url" content="https://v5m44g26fb-sudo.github.io/produce-uragawa/">
 <meta property="og:image" content="https://v5m44g26fb-sudo.github.io/produce-uragawa/assets/title-kv2.webp">
 <link rel="icon" type="image/webp" href="assets/title-kv2.webp">
-<!-- 担当をデビューさせる件 v8.133 （版数マーカー。旧・設定フッター／Aboutモーダルの版数表示は v8.118 で撤去） -->
+<!-- 担当をデビューさせる件 v8.134 （版数マーカー。旧・設定フッター／Aboutモーダルの版数表示は v8.118 で撤去） -->
+<!-- v8.134: 顔の総ざらい（本人の明示承認「全作品の顔を総ざらいして」「Uiも」を受けて実施）＋UI底上げ第2ラウンド。
+     顔が判別できる生成画像21点を、元の参照写真（assets/s1/ の実写。生成済み画像同士では照合しない）と
+     1点ずつ再照合。既作り直し分（v8.129〜v8.133 の ph-debut-announce／ph-debut-young-end／ph-debut-practice／
+     ph-jo1-event／ph-jo1-gravure／ph-jo1-stage／ph-yancha-a／ph-yancha-b／ph-eb）9点も再照合し基準一致で据え置き。
+     新たにズレていた3点（ph-debut-backstage＝顔が細く長く幼い／ph-jo1-mv＝目元と顔の丸みが別人寄り／
+     title-kv-two＝大翔の顔が長く顎が尖る）を、内蔵生成のみで顔だけ参照の proportions へ寄せて作り直し
+     （過剰に丸く・太く寄せない。構図・衣装・背景・他の人物は維持。寸法・ファイル名・組み込み先は不変。
+     原画は hidden_files/face-backup-v134/ に退避、候補は hidden_files/face-candidates-v134/ に保管）。
+     据え置き9点（ph-debut-grandmaster／ph-debut-young-chorus／ph-dk／ph-jo1-backstage／ph-jo1-press／
+     ph-minhyeok／ph-reito／ph-ryuji／title-kv-nao＝架空キャラで照合対象の実写なし）は基準と矛盾しないため維持。
+     遠景・後ろ姿・手のみ・風景で顔が判別できないもの（gx-* 全点／tx-* 全点／sc-* 全点／ph-debut-unveil／
+     title-kv・title-kv2／lock-wall・lock-wall2／home-wall）と、イラスト調アバター（av-dk／av-pd／av-staff）は対象外。
+     公式実写（s1配下）は対象外。UIは </style> 直前の v8.134 CSSブロック参照（チップ／タブのニュートラル化、
+     アイコン角丸の寸法連動、影の2層化、名簿カードの文字サイズ是正。表示層のみ）。
+     計算式・史実データ・セーブ形式・分岐条件・台詞本文は無変更 -->
 <!-- v8.133: 「SHINee組」（グループバトル『Everybody』チーム）のメンバーの顔の監査・作り直し（本人の確認
      「SHINee組は？」を受けて実施）。チーム6名（井汲大翔・イ・ミンヒョク＝センター・佐々木真生＝メイン
      ボーカル・北岡謙人・佐藤隆士・中林登生＝リーダー）の顔を、元の参照写真（assets/s1/hiroto.jpg／
@@ -2048,6 +2063,34 @@ button:active{transform:scale(.96)}
 @media (prefers-reduced-motion:reduce){
 .home-inner .app,.lk-ntf{animation:none}
 }
+/* ===== v8.134: UI底上げ第2ラウンド（Playwright実画面スクリーンショットで洗い出した箇所のみ。表示層のみ・
+   構成／機能／導線／計算式／史実データ／セーブ形式／分岐条件／台詞本文は無変更）
+   ・名簿フィルタチップ: 金色の細枠＋金文字（白地で低コントラスト・古く見える）をニュートラル化。
+     未選択＝#f2f2f7地に濃グレー文字・枠なし、選択中だけ金地を維持し発光影を2層の薄い影へ
+   ・順位表タブも同方式に統一（未選択の薄枠を廃止）。無効タブの opacity .38→.55（読める下限へ）
+   ・アプリアイコンの角丸を寸法連動（22%）にし、大中小どの表示サイズでも iOS 実物の比率に揃える
+   ・順位ジャンプボタンの単層の重い影を2層（接地＋浮き）へ。グラフ詳細カードの入れ子角丸を
+     親余白に合わせて 11→10px に統一（v8.129 のウィジェット内ボタンと同ルール）
+   ・名簿カードの名前を 12.5→13.5px／700、クラス表記を 10.5→11px にし、カード角丸を 18px に統一
+   ・フィルタ行の区切り線を #eee→#e5e5ea のヘアラインに統一し、行間を詰めて一覧の表示面積を広げる ===== */
+.m-filter button{border:1px solid transparent;background:#f2f2f7;color:#3a3a3c;box-shadow:none}
+.m-filter button.on{background:#ffd60a;color:#5c4300;border-color:transparent;box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 12px rgba(230,167,0,.28)}
+.screen.dk .m-filter button{background:#2c2c2e;color:#f5f5f7}
+.screen.dk .m-filter button.on{background:#ffd60a;color:#5c4300}
+.m-filter{border-bottom:1px solid #e5e5ea;padding-top:7px;padding-bottom:7px}
+.rk-tabs button{border:1px solid transparent;background:#f2f2f7;color:#3a3a3c}
+.rk-tabs button.on{border-color:transparent;background:#16294d;color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12),0 4px 12px rgba(22,41,77,.25)}
+.rk-tabs button.off{opacity:.55}
+.screen.dk .rk-tabs button{background:#2c2c2e;border-color:transparent;color:#f5f5f7}
+.screen.dk .rk-tabs button.on{background:#636366;border-color:transparent}
+.app .ic{border-radius:22%}
+.rk-jump{box-shadow:0 1px 2px rgba(0,0,0,.18),0 10px 24px rgba(10,20,50,.30)}
+.graph-detail{border-radius:10px}
+.mcard{border-radius:18px}
+.mcard .nm{font-size:13.5px}
+.mcard .cl{font-size:11px;color:#6d6d74}
+.screen.dk .mcard .cl{color:#aeaeb2}
+.gal-card{border-radius:18px}
 </style>
 </head>
 <body>
