@@ -11,7 +11,17 @@
 <meta property="og:url" content="https://v5m44g26fb-sudo.github.io/produce-uragawa/">
 <meta property="og:image" content="https://v5m44g26fb-sudo.github.io/produce-uragawa/assets/title-kv2.webp">
 <link rel="icon" type="image/webp" href="assets/title-kv2.webp">
-<!-- 担当をデビューさせる件 v8.127 （版数マーカー。旧・設定フッター／Aboutモーダルの版数表示は v8.118 で撤去） -->
+<!-- 担当をデビューさせる件 v8.128 （版数マーカー。旧・設定フッター／Aboutモーダルの版数表示は v8.118 で撤去） -->
+<!-- v8.128: 史実データ監査（FACT／ALL101／TRAINEES／CONCEPT）の適用。白岩瑠姫の第1回票数を 680,592→680,952 に是正
+     （FACT1／ALL101／TRAINEES base／土台データ data-src の4か所）。TRAINEES の base 6名（林龍太629,359／
+     イ・ミンヒョク525,979／佐々木真生222,871／北岡謙人238,778／中林登生190,407／中谷日向173,896）を FACT1 の
+     公表票数に一致させた（computeRanking が参照する値。再計算確認：大翔の票・順位は全シナリオで不変、
+     6名の差し込み順位は史実順位どおりに収まった）。コンセプト評価の Black Out チーム票を 109→107 に是正
+     （個人票合計107と一致。5チーム合計620）。base／BASE2 の説明に「公表対象外・非公表分はゲーム用推定値」を
+     明記し、CONCEPT_ALL がIF参加者34名分であることとチーム票が史実固定値であることをコメントに明記。
+     最終投票の日程表示を「第4回国民投票 12/5 23:00〜12/11 5:00」と「生放送中の投票 12/11 19:00〜」に分離。
+     メンバーカード／プロフィールの順位表示を、大翔と同じ60名基準の差し込み順位（rank60Of）に統一
+     （従来は他の練習生だけ33名内順位で母集団が混在していた。計算式・格納値・セーブ形式は無変更） -->
 <!-- v8.127: 第3部（beat18–19＋エピローグ・後日談）事実チェック監査の適用（シリーズ最終便）。beat19の作中日付を12月11日に統一（BEAT_MONTH[19]）、
      RBW JAPAN加入を2020年秋へ是正、創造営の行き先を三亜→海南島へ是正、順位発表シートの「JO1の椅子」→「デビューの椅子」、
      ファイナル当日にインターン終了を明示してから関係移行の台詞へつなぐ順序に整え、「最初の報告」の約束を「大事なことを伝えたい」に絞る。
@@ -2259,7 +2269,8 @@ const SVG_UNLOCK='<svg width="19" height="19" viewBox="0 0 24 24" fill="currentC
 const HIST_HIROTO_RANK = 19; // 史実の第1回発表順位
 const HIST_HIROTO_VOTES = 565892; // 史実の第1回発表の得票
 
-/* cls0=レベル分け / cls1=ツカメ再評価 / base=史実の第1回発表の得票（不明分は内部推定値）
+/* cls0=レベル分け / cls1=ツカメ再評価 / base=第1回の公表票数（FACT1と同一）。
+   公表対象60名に入っていない練習生（田口馨也・大川澪哉・山本健太）の base はゲーム用推定値
    hist=資料で裏の取れる史実メモ（最終順位・第1回発表順位など） */
 /* 人物描写の恒常ルール（v8.63で明文化。本人の指摘による）：
    ・井汲大翔：ISFP-T。素では柔らかい関西弁。感情は長い説明より行動や短い素直な言葉で出す
@@ -2325,8 +2336,8 @@ vo:95, da:74, ra:40, vi:82, att:78, cls0:"B", cls1:"B", base:752859,
 hist:"史実：第1回発表15位（752,859票）→ 最終9位でJO1入り。",
 desc:"ファイナリスト随一のメインボーカル。強豪ひしめくチームでもメインを張れる声の持ち主。"},
 {id:"ruki", name:"白岩瑠姫", read:"しろいわ るき", age:21, from:"東京都", img:"assets/s1/ruki.jpg", hero:"assets/s1/ruki-big.jpg",
-vo:82, da:76, ra:50, vi:93, att:80, cls0:"C", cls1:"B", base:680592,
-hist:"史実：第1回発表16位（680,592票）→ 最終6位でJO1入り。",
+vo:82, da:76, ra:50, vi:93, att:80, cls0:"C", cls1:"B", base:680952,
+hist:"史実：第1回発表16位（680,952票）→ 最終6位でJO1入り。",
 desc:"元ジャニーズJr.。ステージ経験に裏打ちされた華とビジュアル。「OVER THE TOP」2組のセンター。"},
 {id:"jun", name:"上原潤", read:"うえはら じゅん", age:22, from:"東京都", img:"assets/s1/jun.jpg", hero:"assets/s1/jun-big.jpg",
 vo:66, da:74, ra:90, vi:79, att:79, cls0:"C", cls1:"B", base:650811,
@@ -2361,11 +2372,11 @@ vo:88, da:62, ra:35, vi:80, att:62, cls0:"B", cls1:"F", base:223410,
 hist:"史実：再評価でFクラスに落ちながら、第1回発表33位（223,410票）→ 最終10位でJO1入りした唯一のFクラスデビュー。",
 desc:"高音が武器のボーカル。再評価F落ちというどん底からデビューまで這い上がった、S1屈指の成長物語の持ち主。"},
 {id:"ryuta", name:"林龍太", read:"はやし りゅうた", age:23, from:"大阪府", img:"assets/s1/ryuta.jpg", hero:"assets/s1/ryuta-big.jpg",
-vo:82, da:80, ra:50, vi:79, att:66, cls0:"A", cls1:"A", base:205000,
+vo:82, da:80, ra:50, vi:79, att:66, cls0:"A", cls1:"A", base:629359,
 hist:"史実：レベル分け・再評価ともAクラス。最終43位（第2回発表で脱落）。",
 desc:"両ラウンドでAクラスを維持した実力者。安定感のあるボーカルとダンス。"},
 {id:"minhyeok", name:"イ・ミンヒョク", read:"い みんひょく", age:28, from:"韓国", img:"assets/s1/minhyeok.jpg", hero:"assets/s1/minhyeok-big.jpg",
-vo:80, da:72, ra:42, vi:82, att:58, cls0:"B", cls1:"D", base:185000,
+vo:80, da:72, ra:42, vi:82, att:58, cls0:"B", cls1:"D", base:525979,
 hist:"史実：最終42位（第2回発表で脱落）。グループバトル「Everybody」では大翔チームのセンター。エントリーシートに「Everybodyがやりたい」と書くほどの思い入れで振付も担ったが、本番では冒頭の着地に失敗し、個人89票に終わった。",
 desc:"当時28歳の最年長。日本で活動するマルチタレント／YouTuberとして既に知名度があった。大翔が自ら指名して組んだ「Everybody」チームのセンター。"},
 {id:"shuta", name:"浦野秀太", read:"うらの しゅうた", age:22, from:"神奈川県", img:"assets/s1/shuta.jpg", hero:"assets/s1/shuta-big.jpg",
@@ -2373,11 +2384,11 @@ vo:84, da:70, ra:40, vi:78, att:55, cls0:"C", cls1:"C", base:179023,
 hist:"史実：第1回発表49位（179,023票）→ 第2回発表35位（164,879票）で滑り込み残留。その直下の36位が大翔だった。死票とベネフィットだけで勝ち進んだ「伝説の練習生」と呼ばれる。番組後はOWVのメンバーとして活動。",
 desc:"元ジャニーズJr.。「RAISE THE FLAG」チームのメインボーカル。11pickの「埋め草の票（死票）」の受け皿とファンの間で呼ばれた、ボーダーラインの象徴のような存在。"},
 {id:"mao", name:"佐々木真生", read:"ささき まお", age:18, from:"宮城県", img:"assets/s1/mao.jpg", hero:"assets/s1/mao-big.jpg",
-vo:88, da:64, ra:35, vi:77, att:50, cls0:"D", cls1:"B", base:175000,
+vo:88, da:64, ra:35, vi:77, att:50, cls0:"D", cls1:"B", base:222871,
 hist:"史実：最終46位（第2回発表で脱落）。グループバトル「Everybody」では大翔チームのメインボーカルで、本番は238票（チーム内4位）。",
 desc:"再評価でD→Bと跳ね上がった歌唱力。「Everybody」ではメインボーカルを任された。"},
 {id:"kento", name:"北岡謙人", read:"きたおか けんと", age:19, from:"大阪府", img:"assets/s1/kento.jpg", hero:"assets/s1/kento-big.jpg",
-vo:76, da:72, ra:42, vi:79, att:48, cls0:"C", cls1:"B", base:172000,
+vo:76, da:72, ra:42, vi:79, att:48, cls0:"C", cls1:"B", base:238778,
 hist:"史実：最終48位（第2回発表で脱落）。グループバトルでは「逆指名」で大翔チームに加入し、本番は242票（チーム内3位）。",
 desc:"大翔のグループバトルで、指名されなかった側からの「逆指名」でチームに入ったメンバー。"},
 {id:"ryuji", name:"佐藤隆士", read:"さとう りゅうじ", age:17, from:"埼玉県", img:"assets/s1/ryuji.jpg", hero:"assets/s1/ryuji-big.jpg",
@@ -2385,11 +2396,11 @@ vo:72, da:68, ra:78, vi:76, att:52, cls0:"C", cls1:"C", base:169961,
 hist:"史実：第1回発表56位（169,961票）から最終23位まで伸ばした。グループバトル「Everybody」ではチーム内1位（357票）。本番前日のリハーサル後には、18歳の誕生日をチーム全員にサプライズで祝われた（オリコン報道）。",
 desc:"Team DK。面倒見のよい兄貴分。ラップが武器で、「Everybody」では大翔を抑えてチーム内1位を取った実力派。番組後には大翔・田口とともにRBW JAPANの練習生になった。"},
 {id:"toi", name:"中林登生", read:"なかばやし とうい", age:21, from:"大阪府", img:"assets/s1/toi.jpg", hero:"assets/s1/toi-big.jpg",
-vo:72, da:70, ra:40, vi:74, att:46, cls0:"D", cls1:"D", base:168000,
+vo:72, da:70, ra:40, vi:74, att:46, cls0:"D", cls1:"D", base:190407,
 hist:"史実：最終55位（第2回発表で脱落）。グループバトル「Everybody」では大翔チームのリーダー。当時の記事では「最初は言い合えなかったが、話し合いを重ねてチームワークが向上した」と語った。",
 desc:"レベル分けは「アスリートBOYS」チーム。大翔が自ら組んだ「Everybody」チームのリーダーを任された。"},
 {id:"hyuga", name:"中谷日向", read:"なかたに ひゅうが", age:20, from:"大阪府", img:"assets/s1/hyuga.jpg", hero:"assets/s1/hyuga-big.jpg",
-vo:68, da:74, ra:38, vi:76, att:42, cls0:"F", cls1:"D", base:165000,
+vo:68, da:74, ra:38, vi:76, att:42, cls0:"F", cls1:"D", base:173896,
 hist:"史実：最終57位（第2回発表で脱落）。「OVER THE TOP」1組のメンバー。",
 desc:"Fクラスから再評価でDへ。「OVER THE TOP」1組で大翔と肩を並べた。"},
 {id:"akihito", name:"古屋亮人", read:"ふるや あきひと", age:18, from:"東京都", img:"assets/s1/akihito.jpg", hero:"assets/s1/akihito-big.jpg",
@@ -2562,7 +2573,7 @@ const ALL101=[
 {n:"佐藤隆士",k:"さとう りゅうじ",a:17,f:"埼玉県",nat:"日本",h:"171cm",w:"56kg",c0:"C",c1:"C",fin:23,res:"第3回順位発表で脱落（23位）",team:"Team DK",pg:[35, 31, 35, 56, 36, 33, 27, 23, null],v:[169961, 176035, 184001, null],img:null,cast:"ryuji"},
 {n:"佐藤景瑚",k:"さとう けいご",a:21,f:"愛知県",nat:"日本",h:"181cm",w:"60kg",c0:"A",c1:"A",fin:7,res:"最終7位・JO1としてデビュー",team:"HIGH STEPS",pg:[25, 19, 17, 12, 14, 16, 17, 13, 7],v:[780055, 464326, 287083, 186309],img:null,cast:"keigo"},
 {n:"佐野文哉",k:"さの ふみや",a:22,f:"山梨県",nat:"日本",h:"171cm",w:"54kg",c0:"B",c1:"B",fin:21,res:"第3回順位発表で脱落（21位）",team:"black belt",pg:[94, 57, 79, 57, 37, 34, 21, 21, null],v:[157943, 175673, 203197, null],img:"t051",cast:null},
-{n:"白岩瑠姫",k:"しろいわ るき",a:21,f:"東京都",nat:"日本",h:"175cm",w:"55kg",c0:"C",c1:"B",fin:6,res:"最終6位・JO1としてデビュー",team:"反逆のプリンス",pg:[22, 20, 19, 16, 16, 13, 4, 4, 6],v:[680592, 494924, 448795, 194919],img:null,cast:"ruki"},
+{n:"白岩瑠姫",k:"しろいわ るき",a:21,f:"東京都",nat:"日本",h:"175cm",w:"55kg",c0:"C",c1:"B",fin:6,res:"最終6位・JO1としてデビュー",team:"反逆のプリンス",pg:[22, 20, 19, 16, 16, 13, 4, 4, 6],v:[680952, 494924, 448795, 194919],img:null,cast:"ruki"},
 {n:"鈴木晨順",k:"すずき しんじゅん",a:20,f:"静岡県",nat:"日本",h:"174cm",w:"61kg",c0:"F",c1:"B",fin:84,res:"第1回順位発表で脱落（84位）",team:"アスリートBOYS",pg:[96, 55, 86, 84, null, null, null, null, null],v:[null, null, null, null],img:"t053",cast:null},
 {n:"鈴木雅",k:"すずき みやび",a:23,f:"兵庫県",nat:"日本",h:"180cm",w:"69kg",c0:"C",c1:"F",fin:59,res:"第2回順位発表で脱落（59位）",team:"トライフォース",pg:[86, 80, 97, 54, 59, 59, null, null, null],v:[171732, null, null, null],img:"t054",cast:null},
 {n:"鈴木玄",k:"すずき げん",a:18,f:"大阪府",nat:"日本",h:"175cm",w:"62kg",c0:"B",c1:"C",fin:82,res:"第1回順位発表で脱落（82位）",team:"REBORNZ",pg:[56, 81, 71, 82, null, null, null, null, null],v:[null, null, null, null],img:"t055",cast:null},
@@ -2725,7 +2736,7 @@ const AFTER101={
    Twitter画面の作り替えなし、sendFree・史実データ・実在ツイート・セーブ互換・数値設計は不変 */
 /* pg: [Ep1,Ep2,Ep3,Ep5(第1回発表),Ep6,Ep8(第2回発表),Ep9,Ep11(第3回発表),Ep12(最終)] の順位。v: [第1回,第2回,第3回,最終] の票数（第1回・最終＝公表値／第2回＝公表分のみで脱落者はnull／第3回＝公式非公表のため内部推定） */
 /* 史実の順位発表テーブル（出典：Wikipedia「PRODUCE 101 JAPAN」順位推移表・得票数。ただし第3回（FACT3）の票数は公式非公表のため内部推定で、順位のみ公表値。大翔の行は表示時にIF票で置き換える） */
-const FACT1=[["川尻蓮",1883178],["豆原一成",1848191],["川西拓実",1771861],["キム・ヒチョン",1411741],["鶴房汐恩",1238146],["キム・ユンドン",1145844],["大平祥生",1053408],["チョン・ヨンフン",905412],["大澤駿弥",854843],["宮島優心",835565],["安藤誠明",798477],["佐藤景瑚",780055],["今西正彦",761996],["青木聖波",754940],["河野純喜",752859],["白岩瑠姫",680592],["上原潤",650811],["林龍太",629359],["井汲大翔",565892],["イ・ミンヒョク",525979],["佐藤來良",513553],["木全翔也",513499],["小松倖真",477851],["北川玲叶",461920],["宮里龍斗志",374466],["與那城奨",325996],["男澤直樹",313583],["本田康祐",303267],["中本大賀",271957],["三井瞭",266289],["草地稜之",241094],["北岡謙人",238778],["金城碧海",223410],["佐々木真生",222871],["床波志音",214846],["井上港人",209582],["瀧澤翼",209445],["中野龍之介",208013],["北川暉",206878],["安藤優",206479],["磨田寛大",206392],["中里空",205590],["岡田武大",203684],["中林登生",190407],["岩崎琉斗",189582],["内田脩斗",183098],["安慶田真樹",180707],["渡辺龍星",179353],["浦野秀太",179023],["岡野海斗",178283],["片上勇士",177865],["西尾航暉",174629],["中谷日向",173896],["鈴木雅",171732],["寺師敬",170218],["佐藤隆士",169961],["佐野文哉",157943],["山田恭",157564],["福地正",157298],["古屋亮人",156742]];
+const FACT1=[["川尻蓮",1883178],["豆原一成",1848191],["川西拓実",1771861],["キム・ヒチョン",1411741],["鶴房汐恩",1238146],["キム・ユンドン",1145844],["大平祥生",1053408],["チョン・ヨンフン",905412],["大澤駿弥",854843],["宮島優心",835565],["安藤誠明",798477],["佐藤景瑚",780055],["今西正彦",761996],["青木聖波",754940],["河野純喜",752859],["白岩瑠姫",680952],["上原潤",650811],["林龍太",629359],["井汲大翔",565892],["イ・ミンヒョク",525979],["佐藤來良",513553],["木全翔也",513499],["小松倖真",477851],["北川玲叶",461920],["宮里龍斗志",374466],["與那城奨",325996],["男澤直樹",313583],["本田康祐",303267],["中本大賀",271957],["三井瞭",266289],["草地稜之",241094],["北岡謙人",238778],["金城碧海",223410],["佐々木真生",222871],["床波志音",214846],["井上港人",209582],["瀧澤翼",209445],["中野龍之介",208013],["北川暉",206878],["安藤優",206479],["磨田寛大",206392],["中里空",205590],["岡田武大",203684],["中林登生",190407],["岩崎琉斗",189582],["内田脩斗",183098],["安慶田真樹",180707],["渡辺龍星",179353],["浦野秀太",179023],["岡野海斗",178283],["片上勇士",177865],["西尾航暉",174629],["中谷日向",173896],["鈴木雅",171732],["寺師敬",170218],["佐藤隆士",169961],["佐野文哉",157943],["山田恭",157564],["福地正",157298],["古屋亮人",156742]];
 const FACT2=[["川西拓実",1149244],["川尻蓮",1074606],["鶴房汐恩",996794],["豆原一成",962252],["キム・ヒチョン",823022],["キム・ユンドン",807141],["チョン・ヨンフン",748508],["大澤駿弥",705067],["河野純喜",661099],["安藤誠明",654176],["大平祥生",543768],["上原潤",519155],["白岩瑠姫",494924],["木全翔也",477526],["本田康祐",477362],["佐藤景瑚",464326],["與那城奨",425199],["宮島優心",414240],["床波志音",402418],["青木聖波",365955],["佐藤來良",364272],["今西正彦",336637],["北川玲叶",269711],["男澤直樹",231106],["金城碧海",229731],["磨田寛大",225718],["宮里龍斗志",224857],["岡野海斗",207937],["中本大賀",204423],["井上港人",203852],["小松倖真",180413],["福地正",176636],["佐藤隆士",176035],["佐野文哉",175673],["浦野秀太",164879],["井汲大翔",null],["瀧澤翼",null],["北川暉",null],["中里空",null],["寺師敬",null],["三井瞭",null],["イ・ミンヒョク",null],["林龍太",null],["古屋亮人",null],["山田恭",null],["佐々木真生",null],["安藤優",null],["北岡謙人",null],["安慶田真樹",null],["岩崎琉斗",null],["草地稜之",null],["中野龍之介",null],["西尾航暉",null],["岡田武大",null],["中林登生",null],["渡辺龍星",null],["中谷日向",null],["内田脩斗",null],["鈴木雅",null],["片上勇士",null]];
 /* 第3回発表（Ep11）の史実結果。順位はWikipedia順位推移表の公表順位（辞退した
    チョン・ヨンフン5位・キム・ユンドン9位の繰り上げ後）だが、票数は公式に
@@ -2739,6 +2750,8 @@ const FACT3=[["川尻蓮",516171],["豆原一成",505823],["鶴房汐恩",460657
 const FACTF=[["豆原一成",261583],["川尻蓮",256527],["川西拓実",252885],["大平祥生",220594],["鶴房汐恩",204045],["白岩瑠姫",194919],["佐藤景瑚",186309],["木全翔也",171205],["河野純喜",159057],["金城碧海",157373],["與那城奨",140003],["宮島優心",null],["大澤駿弥",null],["安藤誠明",null],["本田康祐",null],["佐藤來良",null],["今西正彦",null],["井上港人",null],["床波志音",null],["上原潤",null]];
 
 /* 第2回発表（Ep8）の史実得票（キャスト分）。公表分は実数、未公表分（脱落者）は順位からの内部推定値。
+   BASE2はゲーム内の第2回順位計算用基礎値であり、FACT2で票数が非公表の練習生については
+   ゲーム用の推定値を使用する（史実の第2回得票数として扱わない）。
    null は第1回発表で脱落したため第2回投票の対象外 */
 const BASE2={hiroto:158000,takumi:1149244,ren:1074606,shion:996794,issei:962252,younghoon:748508,shunya:705067,junki:661099,tomoaki:654176,jun:519155,ruki:494924,shoya:477526,kosuke:477362,keigo:464326,sho:425199,yugo:414240,raira:364272,masahiko:336637,reito:269711,sukai:229731,koshin:180413,ryuji:176035,shuta:164879,minhyeok:128000,akihito:122000,ryuta:118000,mao:112000,kento:106000,toi:92000,hyuga:88000,keiya:null,kenta:null,reiya:null};
 /* 第2回発表の公式結果（票数が公表されている生存者31名）。ひろとのIF結果と合わせて再構成する */
@@ -4784,6 +4797,11 @@ rows.forEach((r,i)=>{ S.tr[r.id].rank=i+1; S.tr[r.id].votes=r.total;});
 S.tr.hiroto.rank = 1 + FACT1.filter(o=>o[0]!=="井汲大翔" && o[1]>S.tr.hiroto.votes).length;
 save();
 }
+/* v8.128: メンバーカード／プロフィールの順位表示専用。大翔の st.rank と同じ式
+   （史実の第1回発表60名へのIF票の差し込み位置）で全員分を出し、格納値 st.rank
+   （他の練習生は33名内の順位）とは表示で混ぜない。計算式・格納値は変更しない */
+function rank60Of(t){ const st=S.tr[t.id]; if(!st || st.votes==null) return null;
+return 1 + FACT1.filter(o=>o[0]!==t.name && o[1]>st.votes).length; }
 function computeRanking2(){
 const rnd=seededRand(20191114);
 const tb=Math.max(0,(S.trust-55))*0.003 + Math.max(0,S.mental-75)*0.0015;
@@ -4847,7 +4865,7 @@ function computeConcept(){
 const st=S.tr.hiroto;
 const teamAir=(st.air3||0)+((S.tr.ryuji.air3||0)+(S.tr.reito.air3||0)+(S.tr.yugo.air3||0)+(S.tr.koshin.air3||0)+(S.tr.masahiko.air3||0))/2;
 const teamVotes=Math.round(79 + teamAir*7 + (S.boost3||0) + Math.max(0,S.trust-40)*0.35);
-const teams=[["クンチキタ",174],["Happy Merry Christmas",131],["DOMINO",129],["Black Out",109],["やんちゃBOY やんちゃGIRL",teamVotes]];
+const teams=[["クンチキタ",174],["Happy Merry Christmas",131],["DOMINO",129],["Black Out",107],["やんちゃBOY やんちゃGIRL",teamVotes]];
 teams.sort((a,b)=>b[1]-a[1]);
 S.conceptTeamRank=teams.findIndex(t=>t[0].startsWith("やんちゃ"))+1;
 S.conceptTeamVotes=teamVotes;
@@ -4866,8 +4884,12 @@ const pv=Math.round(8 + (st.air3||0)*5 + (S.boost3||0)*1.2 + Math.max(0,S.trust-
    史実の個人票（チーム合計と一致を検証済み）：クンチキタ174（井上46・景瑚41・木全34・
    上原31・宮里12・岡野6・青木4）／Happy Merry Christmas131（白岩70・床波24・來良16・
    磨田9・中本7・男澤2・浦野3）／DOMINO129（鶴房35・川尻22・豆原19・ユンドン19・
-   ヨンフン18・川西11・河野5）／Black Out109（金城22・與那城21・安藤16・ヒチョン15・
+   ヨンフン18・川西11・河野5）／Black Out107（金城22・與那城21・安藤16・ヒチョン15・
    本田12・大澤11・佐野10）／やんちゃBOY79（大平30・隆士15・小松12・玲叶9・宮島5・福地5・今西3）。
+   5チーム合計は620票（v8.128で Black Out を109→107に是正。個人票の合計107と一致）。
+   チーム票は史実の固定値を比較基準として使用する。個人順位の母集団のみ、IFで脱落した
+   浦野秀太を除外する（史実のコンセプト評価は35名参加。CONCEPT_ALL はIF参加者34名分で、
+   Happy Merry Christmas のチーム票131には浦野の3票を含む）。
    IF側の調整：浦野秀太は第2回発表で脱落しているため母集団から除く。大平祥生はIFでは
    DOMINOに残るため、史実の個人票30をそのまま全体表に入れる（所属チームの内訳には影響しない）。
    なお史実の100,000票は「優勝チーム内の最多票」（井上46）に付いたもので、「全体1位」は
@@ -5767,8 +5789,8 @@ function renderMembers(){
 const w=$("#members-body");
 const favCount=(S.fav||[]).length;
 const castCards=TRAINEES.map(t=>{
-const st=S.tr[t.id];
-return `<div class="mcard" data-id="${t.id}" data-search="${t.name} ${t.read}" data-cls="${st.cls}" data-reach="${memReachOf(t.name)}" data-nat="${memNatKey(t.name)}"><span class="fav-star ${isFav(t.name)?"on":""}" data-fav="${t.name}">★</span><img loading="lazy" src="${t.img}"><div class="nm">${t.name}${t.id==="hiroto"?"（担当）":""}</div><div class="cl">${st.cls}クラス／注目度 ${st.att}${st.rank?`／${st.rank}位`:""}</div></div>`;
+const st=S.tr[t.id]; const r1=rank60Of(t);
+return `<div class="mcard" data-id="${t.id}" data-search="${t.name} ${t.read}" data-cls="${st.cls}" data-reach="${memReachOf(t.name)}" data-nat="${memNatKey(t.name)}"><span class="fav-star ${isFav(t.name)?"on":""}" data-fav="${t.name}">★</span><img loading="lazy" src="${t.img}"><div class="nm">${t.name}${t.id==="hiroto"?"（担当）":""}</div><div class="cl">${st.cls}クラス／注目度 ${st.att}${r1?`／${r1}位`:""}</div></div>`;
 }).join("");
 const rows101=ALL101.filter(o=>!o.cast).map(o=>{
 const img=o.img?`<img class="av sm" loading="lazy" src="assets/s1/${o.img}.jpg">`:`<span class="ini">${o.n.charAt(0)}</span>`;
@@ -5857,7 +5879,7 @@ curProfile=id; curPf={kind:"cast", key:id}; const t=T[id], st=S.tr[id];
 $("#pf-title").textContent=t.name;
 $("#pf-body").innerHTML=`<div class="pf-wrap"><img class="pf-hero" id="pf-hero" src="${t.hero||t.img}"><div class="pf-strip"><img src="${t.hero||t.img}" class="on" onclick="setPfHero(this)"><img src="${t.img}" onclick="setPfHero(this)"></div><div class="pf-in">
 <h3>${t.name} <span style="font-size:12px;color:#8e8e93">${t.read}</span></h3>
-<div class="meta">${t.age?`${t.age}歳／`:""}${t.from?`${t.from}出身`:""}${id==="hiroto"?`<br>ひろと信頼度：${S.trust}／メンタル：${S.mental}`:""}</div><div class="pf-stats"><div><div class="n">${st.att}</div><div class="l">注目度</div></div><div><div class="n">${st.rank?st.rank+"位":"―"}</div><div class="l">現在順位</div></div><div><div class="n">${st.cls}</div><div class="l">クラス（${t.cls0}→${t.cls1}）</div></div></div>
+<div class="meta">${t.age?`${t.age}歳／`:""}${t.from?`${t.from}出身`:""}${id==="hiroto"?`<br>ひろと信頼度：${S.trust}／メンタル：${S.mental}`:""}</div><div class="pf-stats"><div><div class="n">${st.att}</div><div class="l">注目度</div></div><div><div class="n">${rank60Of(t)?rank60Of(t)+"位":"―"}</div><div class="l">現在順位（第1回）</div></div><div><div class="n">${st.cls}</div><div class="l">クラス（${t.cls0}→${t.cls1}）</div></div></div>
 ${statRow("ボーカル",t.vo)}${statRow("ダンス",t.da)}${statRow("ラップ",t.ra)}${statRow("ビジュアル",t.vi)}
 <div class="meta" style="margin-top:12px;color:#333;font-size:13px;line-height:1.8">${t.desc}</div>
 <div class="hist">${t.hist}</div>
@@ -6673,7 +6695,7 @@ const VOTE_ROUNDS=[
 {key:"r1", name:"第1回国民投票", pick:11, period:"2019年9月26日（木）〜10月18日（金）", first:5, last:5, note:"1日1回、11人を選ぶ「11pick」制"},
 {key:"r2", name:"第2回国民投票", pick:11, period:"2019年10月24日（木）〜11月8日（金）", first:10, last:10, note:"SMS認証が必須になった、重い11pick"},
 {key:"r3", name:"第3回国民投票", pick:2, period:"2019年11月14日（木）〜11月29日（金）", first:14, last:16, note:"2人を選ぶ「2pick」制。『ついで』の票が消える、本気の推し勝負"},
-{key:"rf", name:"最終投票（第4回国民投票）", pick:1, period:"〜2019年12月11日（水）・生放送終了まで", first:18, last:19, note:"1人を選ぶ「1pick」。生放送中の投票も行われる"},
+{key:"rf", name:"最終投票（第4回国民投票）", pick:1, period:"2019年12月5日（木）23:00〜12月11日（水）5:00", first:18, last:19, note:"1人を選ぶ「1pick」。最終回生放送中の投票は12月11日（水）19:00〜番組終了まで"},
 ];
 /* v8.116: 投票アプリの撤去に伴い、投票まわりの関数は日程表示に必要な状態判定だけを残す。
    投票操作が順位計算・物語の進行に影響しないことは従来どおり（順位は編集室の采配・信頼度・
