@@ -11,7 +11,29 @@
 <meta property="og:url" content="https://v5m44g26fb-sudo.github.io/produce-uragawa/">
 <meta property="og:image" content="https://v5m44g26fb-sudo.github.io/produce-uragawa/assets/title-kv2.webp">
 <link rel="icon" type="image/webp" href="assets/title-kv2.webp">
-<!-- 担当をデビューさせる件 v8.134 （版数マーカー。旧・設定フッター／Aboutモーダルの版数表示は v8.118 で撤去） -->
+<!-- 担当をデビューさせる件 v8.136 （版数マーカー。旧・設定フッター／Aboutモーダルの版数表示は v8.118 で撤去） -->
+<!-- v8.136: 分岐到達チェックで見つかった「実質死んでいる分岐」2件の是正（本人の明示承認「なおそぜんぶ」を受けて実施）。
+     ① beat19・あと一歩エンディングの過程差ライン2行：信頼度側の閾値を実測下限に合わせて 45→47 に是正。
+     メンタル側は全ルートで100に飽和し閾値では直せないため、条件を既存指標「大翔への全ラウンド配分合計
+     （air+air2+air3）<=6」へ置換し、条件次第で表示される状態にした。2行の本文は不変。
+     ② コンセプト評価ベネフィット20,000票ティア：到達不能だったため、computeConcept の teamAir から
+     チームメイト分の /2 割引を廃止し、「チーム1位だが個人全体1位ではない」中間経路を新設した。
+     強配分点のベネフィット100,000・標準ルート／elim3 レシピの benefit=0 は不変。変わる計算結果は
+     チーム1位時の表示票数（強配分点で 175→196票）のみで、順位・ベネフィット額・votes3・最終票は不変。
+     詳細は computeConcept 直下と v8.51 設計メモ末尾の v8.136 追補を参照。セーブ形式は無変更
+     （beat16 通過済みの旧セーブは保存済みの conceptBenefit のまま）。
+     ※本コミットには、作業ツリーに未コミットで残っていた v8.135（UI実物寄せ第3ラウンド・CSSのみ）を
+     あわせて含む -->
+<!-- v8.135: UI実物寄せ第3ラウンド（表示層＝CSSのみ）。Playwright実画面スクリーンショット＋computed style
+     実測で洗い出した甘い箇所だけを </style> 直前の v8.135 CSSブロックで是正：区切りヘアライン色の
+     4種ばらつきを #e5e5ea に統一／行（.troom等）の :active 押下フィードバック追加／思い出カードと
+     トーストの単層影を2層化／順位タブ行の右端にフェードマスク（横スクロールの手がかり）／名簿カード
+     .cl の文字が幅際どく先頭が欠けていたのを 10.5px＋字間詰めで解消／ホーム下端の余白を広げドックと
+     ホームバーの重なりを分離。後日談の新規追加は検討の結果なし：既存 playEpilogue() 2編（デビュー編＝
+     約束の履行・サンプル盤・「大事なことは伝える」約束で締め／あと一歩編＝単語カード・創造営出発と
+     続編リンクで締め）で本編の糸は回収済みで、脱落2ルートは後日談なし＋やり直し導線が既定の設計。
+     未回収のまま終わっている糸は確認できず、必要性が薄いため追加しない。
+     計算式・史実データ・セーブ形式・分岐条件・台詞本文は無変更 -->
 <!-- v8.134: 顔の総ざらい（本人の明示承認「全作品の顔を総ざらいして」「Uiも」を受けて実施）＋UI底上げ第2ラウンド。
      顔が判別できる生成画像21点を、元の参照写真（assets/s1/ の実写。生成済み画像同士では照合しない）と
      1点ずつ再照合。既作り直し分（v8.129〜v8.133 の ph-debut-announce／ph-debut-young-end／ph-debut-practice／
@@ -2091,6 +2113,34 @@ button:active{transform:scale(.96)}
 .mcard .cl{font-size:11px;color:#6d6d74}
 .screen.dk .mcard .cl{color:#aeaeb2}
 .gal-card{border-radius:18px}
+/* ===== v8.135: UI実物寄せ第3ラウンド（Playwright実画面スクリーンショット＋computed style実測で洗い出した箇所のみ。
+   表示層のみ・構成／機能／導線／計算式／史実データ／セーブ形式／分岐条件／台詞本文は無変更）
+   ・区切りヘアラインの色が画面ごとに4種（.ahead #d8d8de／.line-tabs #e2e2e7／.chat-input #e0e0e5／
+     .m-filter #e5e5ea）にばらついていたのを #e5e5ea に統一（v8.134 の .m-filter に合わせる。
+     .ahead.rank-head は専用指定が優先され無影響）
+   ・行の押下フィードバック欠落を補う: v8.129 で hover（hover可能ポインタのみ）は付けたが、タッチで
+     一番使う :active が .troom 等の行になく無反応だった。hover色と同系の背景を :active に付与
+     （カード類は行と違い面が大きいので scale でなく brightness で沈ませる）
+   ・思い出カード .gal-card の影が単層 0 9px 22px rgba(30,20,60,.16) で重かったのを、.mcard と同じ
+     「接地＋浮き」の2層へ（better-ui: 影は立体感のみ）。トーストの単層影 0 10px 30px .40 も2層へ
+   ・順位タブ行 .rk-tabs は横スクロール（scrollbar非表示）だが右端でタブが中途半端に切れるだけで
+     続きがある手がかりがなかった。右端28pxにフェードマスクを付け、スクロール可能と読める形に
+   ・名簿カード .mcard .cl（11px）がカード幅113pxに対し約110pxと際どく、実画面で先頭の「―」が
+     左端で欠けていた。10.5px＋letter-spacing -.04em＋左右3pxの余白で欠けを解消（名前 .nm は無変更）
+   ・ホーム下端: .home-inner の padding-bottom が短い画面で10pxまで詰まり、ドック下端とホームバー
+     （bottom:6px・高さ5px）が実画面で重なって見えた。22pxにし、ドックを持ち上げて分離 ===== */
+.ahead{border-bottom:1px solid #e5e5ea;box-shadow:0 1px 0 #e5e5ea,0 10px 22px rgba(20,20,50,.05)}
+.line-tabs{border-top:1px solid #e5e5ea}
+.chat-input{border-top:1px solid #e5e5ea}
+.troom:active,.rk-row:active,.nitem:active,.xpost:active,.pl-row:active{background:#f2f2f7}
+.screen.dk .troom:active,.screen.dk .nitem:active,.screen.dk .xpost:active,.screen.dk .pl-row:active,.screen.dk .rk-row:active{background:#2c2c2e}
+.rk-row.me:active{background:linear-gradient(90deg,#ffedb0,#ffe27a)}
+.mcard:active,.gal-card:active{filter:brightness(.96)}
+.gal-card{box-shadow:0 1px 2px rgba(30,20,60,.06),0 8px 24px rgba(30,20,60,.10)}
+.toast{box-shadow:0 1px 2px rgba(0,0,0,.25),0 10px 30px rgba(0,0,0,.35)}
+.rk-tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.mcard .cl{font-size:10.5px;letter-spacing:-.04em;padding:0 3px}
+.home-inner{padding-bottom:22px}
 </style>
 </head>
 <body>
@@ -4704,8 +4754,14 @@ steps.push(
 {narr:"11人の名前が、すべて呼ばれた。その中に、井汲大翔の名前はなかった。", seat:{left:0, cap:"残りの椅子 0 ― 大翔の名前はなかった"}},
 {narr:`第${pos}位。`},
 {dlg:["井汲大翔","……悔しいです。……悔しいけど、……顔は、上げていられます"]},
-/* v8.127: 12位（あと一歩）の過程差を最後に小さく出す。信頼度が低い歩みでは距離のある言い方、メンタルが低い歩みでは悔しさを隠しきれない反応（既存ステートの参照のみ・計算式は無変更） */
-...(S.trust<=45? [{dlg:["井汲大翔","……なおさんが見ててくれたことは、覚えてます。……それだけは、ほんまです"]}] : (S.mental<=60? [{dlg:["井汲大翔","……すみません。今は、まだ、うまく笑えなくて"]}] : [])),
+/* v8.127: 12位（あと一歩）の過程差を最後に小さく出す。信頼度が低い歩みでは距離のある言い方、メンタルが低い歩みでは悔しさを隠しきれない反応（既存ステートの参照のみ・計算式は無変更）
+   v8.136: 出し分けの到達可能性を是正（分岐到達チェックの報告＋本人の承認「なおそぜんぶ」）。
+   信頼度は減少が一切なく beat19 時点の実測下限が47のため、閾値を 45→47 に寄せて最低信頼度ルートで
+   実際に表示されるようにした。メンタルは全ルートで100に飽和し閾値変更では直せないため、2行目の条件を
+   実際に変動する既存指標「大翔への全ラウンド配分合計（air+air2+air3、0〜18）」へ置換した：
+   配分合計が6以下（＝支えの少なかった歩み）でのみ、悔しさを隠しきれない反応を出す。
+   新規ステート・セーブ項目は追加していない。2行の本文は不変 */
+...(S.trust<=47? [{dlg:["井汲大翔","……なおさんが見ててくれたことは、覚えてます。……それだけは、ほんまです"]}] : (((S.tr.hiroto.air||0)+(S.tr.hiroto.air2||0)+(S.tr.hiroto.air3||0))<=6? [{dlg:["井汲大翔","……すみません。今は、まだ、うまく笑えなくて"]}] : [])),
 {hist:"井汲大翔はその後、佐藤隆士・田口馨也とともにRBW JAPANの練習生となった。2021年『創造営2021』では最終15位、2023年『BOYS PLANET』では21位だった。"},
 {narr:"数日後。次の挑戦へ向かう彼を見送る、短い時間。"},
 {dlg:["井汲大翔","……次は、自分の力で掴みます。……その時も、……隣にいてください"], voice:{src:"assets/vc-next.mp3", dur:"0:09"}}, /* v8.114: ボイス配置（あと一歩エンディングの決め台詞。irodori生成・転写一致確認済み） */
@@ -5006,7 +5062,7 @@ function imgOf(name){ const t=TRAINEES.find(x=>x.name===name); if(t) return t.im
 function computeConcept(){
 /* コンセプト評価：史実の「やんちゃBOY」はチーム5位（79票）。分量(air3)と裏側サポートで会場票が動く */
 const st=S.tr.hiroto;
-const teamAir=(st.air3||0)+((S.tr.ryuji.air3||0)+(S.tr.reito.air3||0)+(S.tr.yugo.air3||0)+(S.tr.koshin.air3||0)+(S.tr.masahiko.air3||0))/2;
+const teamAir=(st.air3||0)+((S.tr.ryuji.air3||0)+(S.tr.reito.air3||0)+(S.tr.yugo.air3||0)+(S.tr.koshin.air3||0)+(S.tr.masahiko.air3||0)); /* v8.136: チームメイト分の /2 割引を廃止（下記 v8.136 メモ参照） */
 const teamVotes=Math.round(79 + teamAir*7 + (S.boost3||0) + Math.max(0,S.trust-40)*0.35);
 const teams=[["クンチキタ",174],["Happy Merry Christmas",131],["DOMINO",129],["Black Out",107],["やんちゃBOY やんちゃGIRL",teamVotes]];
 teams.sort((a,b)=>b[1]-a[1]);
@@ -5045,6 +5101,22 @@ S.conceptPersonalVotes=pv;
 S.conceptBenefit= S.conceptTeamRank===1? (S.conceptPersonalRank===1? 100000: 20000): 0;
 save();
 }
+/* v8.136: ベネフィット20,000票ティアの到達可能性の是正（分岐到達チェックの報告＋本人の承認
+   「なおそぜんぶ」）。旧式では teamAir のチームメイト分が /2 に割り引かれていたため、チーム1位
+   （クンチキタ174票超え）は配分・boost3・信頼度がほぼ全て最大の一点（teamAir=9／boost3=12／
+   trust≧99 → 175票）でしか到達できず、その点では pv も必ず73票で個人全体1位になり、
+   20,000票ティアが数学的に発生しなかった。史実のチーム票79がメンバー個人票の単純合計
+   （30+15+12+9+5+5+3）であることに合わせ、チームメイト分も全額カウントに変更した。
+   影響範囲（式どおりの再計算＋実走確認）：
+   ・強配分点（air3=6／メイト計6／boost3=12／trust=100）：teamAir 9→12、teamVotes 175→196。
+     チーム1位・個人1位・ベネフィット100,000 は不変（beat16 の表示票数だけ 175→196 に変わる）
+   ・中間ティアの新設経路（例：air3=3／メイト計9／boost3=12／trust=100）：teamVotes=196 で
+     チーム1位、pv=58 で個人全体2位 → ベネフィット20,000 が実際に付く
+   ・標準ルート（air3=6／メイト計0）：teamAir=6 で不変、teamVotes=154・チーム2位・benefit=0
+   ・elim3 成立点（air 全0）：teamAir=0 で不変、teamVotes=84・チーム5位・benefit=0
+     （votes3=204,101 のレシピは無傷）
+   pv の式・順位計算・セーブ形式は無変更。beat16 を通過済みの旧セーブは保存済みの値のまま
+   （再計算はしない）ため、この変更が効くのは新規プレイ／やり直しで beat16 を通る場合のみ */
 /* ================= v8.123 設計メモ（文章再監査＋計算整合の是正） =================
    ① ベネフィット判定の意味変更（computeConcept）：conceptPersonalRank は v8.122 までは
       「やんちゃBOY」チーム内順位だったが、v8.123 からは全5チームの個人票を集計した
@@ -7144,6 +7216,14 @@ const GYAO_EPS=[
    votes2=220,694 → trust=100／boost3=12／airTotal=18／benefit=100,000）
    → votes3=480,183・3位で、v8.54 追補の実プレイ実測と一致し、そのまま
    computeFinal へ渡すと最終票 161,918・9位・debut になることも確認した。 */
+/* v8.136 追補：teamAir の定義変更（チームメイト分の /2 廃止）に伴い、上の v8.51／v8.56 メモの
+   teamVotes のアンカーは次のとおり読み替える。強配分点（air3=6／メイト計6／boost3=12／
+   trust=100）は teamAir=12・teamVotes=196（旧175）。チーム1位の境界も広がり、メイト側へ
+   配分を寄せた中間点（air3=3／メイト計9／boost3=12／trust=100）でも teamVotes=196・
+   チーム1位になり、pv=58・個人全体2位のためベネフィット20,000 が付く（新設経路）。
+   elim3 点（air 全0 → teamAir=0・teamVotes=84・benefit=0）と標準点（air3=6／メイト計0 →
+   teamAir=6・teamVotes=154・チーム2位・benefit=0）は不変。ベネフィット額・pv・votes3 の
+   式自体は無変更のため、votes3／最終票のアンカー（466,624／366,624／204,101 等）は不変 */
 /* v8.53 設計メモ（ファイナル）：最終順位発表（computeFinal）まわりの感度。
    第1回（v8.52 メモ）・第2回（v8.50 メモ）・第3回（v8.51 メモ）と並べて読むための
    最後の1本で、これで順位計算4本すべての設計メモがそろった。
