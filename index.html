@@ -11,7 +11,16 @@
 <meta property="og:url" content="https://v5m44g26fb-sudo.github.io/produce-uragawa/">
 <meta property="og:image" content="https://v5m44g26fb-sudo.github.io/produce-uragawa/assets/title-kv2.webp">
 <link rel="icon" type="image/webp" href="assets/title-kv2.webp">
-<!-- 担当をデビューさせる件 v8.136 （版数マーカー。旧・設定フッター／Aboutモーダルの版数表示は v8.118 で撤去） -->
+<!-- 担当をデビューさせる件 v8.137 （版数マーカー。旧・設定フッター／Aboutモーダルの版数表示は v8.118 で撤去） -->
+<!-- v8.137: 作り直し級UIリビルド（表示層のみ。構成／機能／計算式／史実データ／セーブ形式／分岐条件／台詞本文は無変更）。
+     Playwright実画面（ロック／ホーム／名簿／順位表／トーク）を実物 iOS・LINE の寸法と並べて是正：
+     ① 順位表は濃紺ヘッダーの上にステータスバーが乗るのに SB_DARK 未登録で、difference 混色の時刻が
+     金色に化けていた → SB_DARK に v-rank を追加し純白固定へ。② アプリ共通ヘッダー .ahead を
+     上揃えに組み替え（戻るシェブロンが2行見出しの中間に浮いていた）、見出し 17.5px・上余白 52px に。
+     ③ ロック画面：日付／時計のウェイトを実物の 600／700 へ、通知カードの角丸 21→24px・本文 14.5px。
+     ④ ホーム下端：.home-inner の padding-bottom 22→30px でドックとホームバーを分離。
+     ⑤ LINEタブバー .line-tabs の下余白を max(18px, safe-area) にし、ホームバーがラベルに重ならない形へ。
+     ⑥ トーク行 .troom の上下余白を 12→11px に締めた。詳細は </style> 直前の v8.137 CSSブロック参照 -->
 <!-- v8.136: 分岐到達チェックで見つかった「実質死んでいる分岐」2件の是正（本人の明示承認「なおそぜんぶ」を受けて実施）。
      ① beat19・あと一歩エンディングの過程差ライン2行：信頼度側の閾値を実測下限に合わせて 45→47 に是正。
      メンタル側は全ルートで100に飽和し閾値では直せないため、条件を既存指標「大翔への全ラウンド配分合計
@@ -2141,6 +2150,22 @@ button:active{transform:scale(.96)}
 .rk-tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 .mcard .cl{font-size:10.5px;letter-spacing:-.04em;padding:0 3px}
 .home-inner{padding-bottom:22px}
+/* ===== v8.137: 作り直し級リビルド（表示層のみ。詳細は冒頭の v8.137 コメント参照） ===== */
+/* アプリ共通ヘッダー：戻るシェブロンを1行目に揃え、見出しを実物の大きさへ */
+.ahead{align-items:flex-start;padding:52px 16px 10px}
+.ahead .ttl{font-size:17.5px}
+.ahead .sub2{margin-top:2px;font-size:11.5px}
+/* ロック画面：ウェイトと通知カードを実物 iOS の寸法へ */
+.lk-date{font-weight:600}
+.lk-time{font-weight:700}
+.lk-ntf{border-radius:24px}
+.lk-ntf .lk-nt-b{font-size:14.5px}
+/* ホーム下端：ドックとホームバーの分離を確実に */
+.home-inner{padding-bottom:30px}
+/* LINEタブバー：ホームバーがラベルに重ならない下余白へ */
+.line-tabs{padding-bottom:max(18px,env(safe-area-inset-bottom))}
+/* トーク行：上下を少し締める */
+.troom{padding:11px 14px}
 </style>
 </head>
 <body>
@@ -3012,7 +3037,7 @@ const $=s=>document.querySelector(s);
    読める）。離れる画面の .abody の位置を控え、戻ったときに復元する。あわせて、写真・
    暗色の上に乗る画面ではステータスバーを純白固定（.sbw）にする */
 const viewScroll={};
-const SB_DARK=new Set(["v-lock","v-title","v-scene","v-call","v-home"]); /* v8.81: ホーム（濃紺の壁紙）も白固定に加えた。difference混色では時刻が壁紙の色を拾って黄ばんで見えた */
+const SB_DARK=new Set(["v-lock","v-title","v-scene","v-call","v-home","v-rank"]); /* v8.137: 順位表（濃紺ヘッダー）も白固定に追加。difference 混色では時刻が金色に化けていた */ /* v8.81: ホーム（濃紺の壁紙）も白固定に加えた。difference混色では時刻が壁紙の色を拾って黄ばんで見えた */
 /* v8.90: 画面遷移の種別（詳細画面＝push／没入画面＝fade／アプリ＝app開き）。show() が行き先で付ける */
 const TR_PUSH=new Set(["v-chat","v-profile","v-xdetail"]);
 const TR_FADE=new Set(["v-title","v-lock","v-scene","v-call"]);
